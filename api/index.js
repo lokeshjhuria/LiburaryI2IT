@@ -407,17 +407,6 @@ tbody tr{transition:background .16s ease}tbody tr:hover{background:#fbfcf8}
 input,select{transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
 details.modal[open] .add-form,details.borrow[open] .borrow-form{animation:popIn .22s ease-out both}
 .avatar{transition:transform .2s ease}.user:hover .avatar{transform:scale(1.06)}
-.theme-toggle{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);display:grid;place-items:center;font-size:16px;padding:0}.theme-toggle:hover{box-shadow:0 5px 14px #0002}
-:root[data-theme="dark"] aside{background:#294938}
-:root[data-theme="dark"] th{background:#1b261f}
-:root[data-theme="dark"] td{border-bottom-color:#2b3931}
-:root[data-theme="dark"] tbody tr:hover{background:#1d2a22}
-:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] .action,:root[data-theme="dark"] .badge,:root[data-theme="dark"] .count,:root[data-theme="dark"] .avatar,:root[data-theme="dark"] .borrow-form,:root[data-theme="dark"] .modal{background:#111915;color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] .stat-icon,:root[data-theme="dark"] .loan-art{background:#26372d}
-:root[data-theme="dark"] .modal,:root[data-theme="dark"] .overdue-note,:root[data-theme="dark"] .flash{color:var(--ink)}
-:root[data-theme="dark"] .modal,:root[data-theme="dark"] .overdue-note{background:#1d2a22}
-:root[data-theme="dark"] .flash{background:#26372d;color:#cce2d2}
-:root[data-theme="dark"] .flash.error{background:#4a302b;color:#ffc1b5}
 @media(max-width:1050px){.layout{grid-template-columns:205px 1fr}.grid{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr}.side-panel .panel-head{grid-column:1/-1}.overdue-note{align-self:start}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{padding:12px 15px;gap:12px;flex-direction:row;align-items:center;position:sticky;top:0;z-index:10}.brand{padding:0}.brand-mark{width:34px;height:34px}.nav-label,.nav-link:not(.active),.side-bottom{display:none}.nav-link.active{margin-left:auto;padding:8px 11px;font-size:11px}.nav-icon{display:none}main{padding:23px 15px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px}.stat-number{font-size:23px}.welcome{align-items:flex-start;flex-direction:column;gap:8px}.today{display:none}.topline{margin-bottom:20px}.side-panel{display:block}.toolbar{padding:0 12px 12px;flex-wrap:wrap}.search{min-width:100%}.filter{flex:1}.panel-head{padding-left:14px;padding-right:14px}td{padding:10px}th{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -426,8 +415,7 @@ details.modal[open] .add-form,details.borrow[open] .borrow-form{animation:popIn 
 <nav><div class="nav-label">Workspace</div><a class="nav-link active" href="/"><span class="nav-icon">▦</span>Library dashboard</a></nav>
 <div class="side-bottom"><strong>International Institute of<br>Information Technology</strong>Hinjawadi, Pune · Est. 2003</div>
 </aside><main>
-<div class="topline"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Library dashboard</b></div><div class="user"><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"></button><span>${escape(accountName)}</span><span class="avatar">${escape(accountName.charAt(0).toUpperCase())}</span><form method="post" action="/logout"><button class="action" type="submit">Sign out</button></form></div></div>
-<script>const themeButton=document.querySelector(".theme-toggle");function updateThemeButton(){const dark=document.documentElement.dataset.theme==="dark";themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")}themeButton.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("i2it-theme",next);updateThemeButton()});updateThemeButton()</script>
+<div class="topline"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Library dashboard</b></div><div class="user"><span>${escape(accountName)}</span><span class="avatar">${escape(accountName.charAt(0).toUpperCase())}</span><form method="post" action="/logout"><button class="action" type="submit">Sign out</button></form></div></div>
 <section class="welcome"><div><div class="eyebrow">Campus library</div><h1>Good day, librarian.</h1><p class="sub">A little organization goes a long way. Here's what's happening today.</p></div><div class="today">▦ &nbsp;${today}</div></section>`;
 
   const message = query.message;
