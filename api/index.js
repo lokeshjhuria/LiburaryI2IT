@@ -272,9 +272,18 @@ function renderAuth(createAccount, message) {
 
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · I2IT Library</title>
+<script>try{const t=localStorage.getItem("i2it-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <style>
 :root{--ink:#1f3325;--muted:#6f7d72;--green:#4f9667;--green-dark:#356b49;--paper:#fff;--lime:#cfe9bc;--line:#dde8de}
+:root[data-theme="dark"]{--ink:#e8f0ea;--muted:#a9b8ae;--green:#75bd8c;--green-dark:#a5d2b3;--paper:#111915;--lime:#9fc9a5;--line:#304139}
+html{background:var(--paper)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px}
+.theme-toggle{position:fixed;z-index:20;top:18px;right:18px;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;font-size:17px;cursor:pointer;box-shadow:0 5px 18px #00000012}.theme-toggle:hover{transform:translateY(-2px)}
+:root[data-theme="dark"] .auth-layout{background:#17201b;border-color:var(--line);box-shadow:0 18px 55px #0004}
+:root[data-theme="dark"] .auth-brand{background:#294938}
+:root[data-theme="dark"] .auth-form input{background:#111915;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .auth-form label{color:var(--muted)}
+:root[data-theme="dark"] .flash{background:#4a2f2a;color:#ffc5ba}
 .auth-layout{width:min(920px,100%);min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:#fbfdfb;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #356b4912}
 .auth-brand{background:#365f48;color:#f1f7f2;padding:42px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .auth-brand:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-130px;bottom:-115px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff06}
@@ -302,7 +311,9 @@ function renderAuth(createAccount, message) {
 .primary{transition:background .18s ease,transform .18s ease,box-shadow .18s ease}.primary:hover{transform:translateY(-2px);box-shadow:0 7px 16px #226b5024}.primary:active{transform:translateY(0) scale(.98)}
 @media(max-width:680px){body{padding:12px}.auth-layout{grid-template-columns:1fr;min-height:0}.auth-brand{padding:20px 22px}.brand-copy,.brand-foot{display:none}.auth-form-wrap{padding:35px 25px 30px}.auth-form-wrap h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style></head><body><div class="auth-layout"><section class="auth-brand"><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library</strong><small>Knowledge, organized.</small></div></div>
+</style></head><body><button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"></button>
+<script>const themeButton=document.querySelector(".theme-toggle");function updateThemeButton(){const dark=document.documentElement.dataset.theme==="dark";themeButton.textContent=dark?"☀":"☾";themeButton.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")}themeButton.addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("i2it-theme",next);updateThemeButton()});updateThemeButton()</script>
+<div class="auth-layout"><section class="auth-brand"><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library</strong><small>Knowledge, organized.</small></div></div>
 <div class="brand-copy"><div class="eyebrow">Campus library · Hinjawadi, Pune</div><h2>A little curiosity goes a long way.</h2><p>Find your next great read, explore new ideas, and keep the I2IT community learning together.</p></div>
 <div class="brand-foot">International Institute of Information Technology · Est. 2003</div></section><main class="auth-form-wrap">
 <div class="form-eyebrow">I2IT campus library</div><h1>${title}</h1><p class="description">${description}</p>`;
@@ -347,8 +358,11 @@ function render(query, accountName) {
 
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I2IT Library · Library management</title>
+<script>try{const t=localStorage.getItem("i2it-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <style>
 :root{--ink:#1f3325;--muted:#6f7d72;--paper:#fff;--white:#fbfdfb;--green:#4f9667;--green-dark:#356b49;--line:#dde8de;--lime:#cfe9bc;--red:#b95143}
+:root[data-theme="dark"]{--ink:#e8f0ea;--muted:#a9b8ae;--paper:#111915;--white:#17201b;--green:#75bd8c;--green-dark:#b2d7bd;--line:#304139;--lime:#9fc9a5;--red:#df8273}
+html{background:var(--paper)}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
 button,input,select{font:inherit}button,.button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:246px 1fr}
 aside{background:#365f48;color:#eff7f1;padding:27px 19px;display:flex;flex-direction:column;gap:32px}
