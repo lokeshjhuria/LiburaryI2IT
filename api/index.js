@@ -383,7 +383,7 @@ details.borrow{position:relative}details.borrow summary{list-style:none}details.
 .modal{margin:0 20px 16px;padding:14px;background:#f7f9f4;border:1px solid var(--line);border-radius:10px}.modal summary{font-size:12px;font-weight:600;color:var(--green-dark);cursor:pointer}
 .add-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}.add-form input{width:100%}.add-form .primary{grid-column:1/-1}
 .remove-form{display:inline}.remove-form button{border:0;background:none;color:#a65b4c;font-size:10px;cursor:pointer;padding:4px}
-footer{font-size:10px;color:var(--green);text-align:center;margin-top:23px}
+footer{font-size:10px;color:#9aa39c;text-align:center;margin-top:23px}
 @keyframes pageEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sidebarEnter{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
 @keyframes rowEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
