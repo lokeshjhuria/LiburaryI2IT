@@ -271,7 +271,7 @@ function renderAuth(createAccount, message) {
     : "Sign in to continue to your campus library.";
 
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} · I2IT Library</title>
+<title>${title} · I2IT Library Management System</title>
 <style>
 :root{--ink:#1f3325;--muted:#6f7d72;--green:#4f9667;--green-dark:#356b49;--paper:#fff;--lime:#cfe9bc;--line:#dde8de}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px}
@@ -303,7 +303,7 @@ function renderAuth(createAccount, message) {
 @media(max-width:680px){body{padding:12px}.auth-layout{grid-template-columns:1fr;min-height:0}.auth-brand{padding:20px 22px}.brand-copy,.brand-foot{display:none}.auth-form-wrap{padding:35px 25px 30px}.auth-form-wrap h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
-<div class="auth-layout"><section class="auth-brand"><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library</strong><small>Knowledge, organized.</small></div></div>
+<div class="auth-layout"><section class="auth-brand"><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library Management System</strong><small>Knowledge, organized.</small></div></div>
 <div class="brand-copy"><div class="eyebrow">Campus library · Hinjawadi, Pune</div><h2>A little curiosity goes a long way.</h2><p>Find your next great read, explore new ideas, and keep the I2IT community learning together.</p></div>
 <div class="brand-foot">International Institute of Information Technology · Est. 2003</div></section><main class="auth-form-wrap">
 <div class="form-eyebrow">I2IT campus library</div><h1>${title}</h1><p class="description">${description}</p>`;
@@ -347,7 +347,7 @@ function render(query, accountName) {
     <label>${label}<input name="${name}" type="${type}" placeholder="${placeholder}" ${name === 'copies' ? 'min="1" max="999"' : 'required'} required></label>`;
 
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I2IT Library · Library management</title>
+<title>I2IT Library Management System</title>
 <style>
 :root{--ink:#1f3325;--muted:#6f7d72;--paper:#fff;--white:#fbfdfb;--green:#4f9667;--green-dark:#356b49;--line:#dde8de;--lime:#cfe9bc;--red:#b95143}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
@@ -411,7 +411,7 @@ details.modal[open] .add-form,details.borrow[open] .borrow-form{animation:popIn 
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{padding:12px 15px;gap:12px;flex-direction:row;align-items:center;position:sticky;top:0;z-index:10}.brand{padding:0}.brand-mark{width:34px;height:34px}.nav-label,.nav-link:not(.active),.side-bottom{display:none}.nav-link.active{margin-left:auto;padding:8px 11px;font-size:11px}.nav-icon{display:none}main{padding:23px 15px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px}.stat-number{font-size:23px}.welcome{align-items:flex-start;flex-direction:column;gap:8px}.today{display:none}.topline{margin-bottom:20px}.side-panel{display:block}.toolbar{padding:0 12px 12px;flex-wrap:wrap}.search{min-width:100%}.filter{flex:1}.panel-head{padding-left:14px;padding-right:14px}td{padding:10px}th{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body><div class="layout"><aside>
-<div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library</strong><small>Knowledge, organized.</small></div></div>
+<div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library Management System</strong><small>Knowledge, organized.</small></div></div>
 <nav><div class="nav-label">Workspace</div><a class="nav-link active" href="/"><span class="nav-icon">▦</span>Library dashboard</a></nav>
 <div class="side-bottom"><strong>International Institute of<br>Information Technology</strong>Hinjawadi, Pune · Est. 2003</div>
 </aside><main>
@@ -478,7 +478,7 @@ ${field("copies", "Number of copies", "1", "number")}
     html += `<div class="overdue-note">◷ &nbsp; ${overdue} book${overdue === 1 ? ' is' : 's are'} past the return date.</div>`;
   }
 
-  html += `</div></section><footer>I2IT Library · A better way to keep knowledge moving.</footer></main></div></body></html>`;
+  html += `</div></section><footer>I2IT Library Management System · A better way to keep knowledge moving.</footer></main></div></body></html>`;
   return html;
 }
 
