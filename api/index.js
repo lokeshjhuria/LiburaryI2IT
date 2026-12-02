@@ -296,6 +296,20 @@ function renderAuth(createAccount, message) {
 .auth-layout{animation:authEnter .55s cubic-bezier(.22,.72,.29,1) both}
 .auth-brand:after{animation:authFloat 7s ease-in-out infinite}
 .brand,.brand-copy,.brand-foot{animation:authSlide .6s .12s cubic-bezier(.22,.72,.29,1) both}
+.minecraft-world{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pixel-block{position:absolute;width:34px;height:34px;border:3px solid #163e63;border-radius:2px;background:#78b83b;box-shadow:inset 0 9px #8ed34d,inset 0 -9px #6a8f35,10px 12px 18px #12355355;image-rendering:pixelated}
+.pixel-block:before,.pixel-block:after{content:"";position:absolute;width:5px;height:5px;background:#4e7f2f;box-shadow:11px 9px #9acb57,19px 15px #3f7028}
+.pixel-block:before{left:7px;top:12px}.pixel-block:after{right:6px;top:5px}
+.pixel-block.one{left:58px;bottom:62px;animation:blockBounce 3.2s steps(20,end) infinite}
+.pixel-block.two{width:27px;height:27px;right:44px;top:96px;background:#c89555;box-shadow:inset 0 8px #ddb572,inset 0 -8px #91704a,8px 10px 16px #12355355;animation:blockFloat 4.4s steps(28,end) infinite .5s}
+.pixel-block.three{width:22px;height:22px;right:92px;bottom:38px;background:#9badd1;box-shadow:inset 0 7px #c1cde7,inset 0 -7px #687da6,7px 8px 14px #12355355;animation:blockSpin 5.2s steps(36,end) infinite}
+.pixel-spark{position:absolute;width:7px;height:7px;background:#eaf6ff;box-shadow:0 0 12px #dcefff;animation:sparkRise 4s steps(16,end) infinite}
+.pixel-spark.a{left:22%;bottom:-10px;animation-delay:.2s}.pixel-spark.b{left:74%;bottom:-10px;width:5px;height:5px;animation-delay:1.6s}.pixel-spark.c{left:44%;bottom:-10px;width:4px;height:4px;animation-delay:2.7s}
+.pixel-grass{position:absolute;right:-12px;bottom:-10px;width:170px;height:58px;opacity:.28;background:linear-gradient(90deg,#7bbd43 12px,transparent 12px) 0 0/24px 24px;clip-path:polygon(0 70%,8% 55%,16% 68%,24% 42%,32% 64%,40% 36%,48% 61%,56% 48%,64% 65%,72% 39%,80% 58%,88% 44%,100% 68%,100% 100%,0 100%)}
+@keyframes blockBounce{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-15px) rotate(8deg)}70%{transform:translateY(-3px) rotate(-4deg)}}
+@keyframes blockFloat{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-9px,-12px) rotate(12deg)}50%{transform:translate(5px,-22px) rotate(28deg)}75%{transform:translate(12px,-8px) rotate(16deg)}}
+@keyframes blockSpin{0%,100%{transform:translateY(0) rotateY(0) rotate(0)}50%{transform:translateY(-20px) rotateY(180deg) rotate(180deg)}}
+@keyframes sparkRise{0%{transform:translateY(0);opacity:0}15%{opacity:.8}70%{opacity:.5}100%{transform:translateY(-420px) translateX(18px);opacity:0}}
 .auth-form-wrap>*{animation:authEnter .5s cubic-bezier(.22,.72,.29,1) both}
 .auth-form-wrap>*:nth-child(2){animation-delay:.08s}.auth-form-wrap>*:nth-child(3){animation-delay:.14s}.auth-form-wrap>*:nth-child(4){animation-delay:.2s}.auth-form-wrap>*:nth-child(5){animation-delay:.26s}
 .auth-form input{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.auth-form input:focus{transform:translateY(-1px)}
@@ -303,7 +317,7 @@ function renderAuth(createAccount, message) {
 @media(max-width:680px){body{padding:12px}.auth-layout{grid-template-columns:1fr;min-height:0}.auth-brand{padding:20px 22px}.brand-copy,.brand-foot{display:none}.auth-form-wrap{padding:35px 25px 30px}.auth-form-wrap h1{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
-<div class="auth-layout"><section class="auth-brand"><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library Management System</strong><small>Knowledge, organized.</small></div></div>
+<div class="auth-layout"><section class="auth-brand"><div class="minecraft-world" aria-hidden="true"><div class="pixel-block one"></div><div class="pixel-block two"></div><div class="pixel-block three"></div><div class="pixel-spark a"></div><div class="pixel-spark b"></div><div class="pixel-spark c"></div><div class="pixel-grass"></div></div><div class="brand"><div class="brand-mark">i</div><div><strong>I2IT Library Management System</strong><small>Knowledge, organized.</small></div></div>
 <div class="brand-copy"><div class="eyebrow">Campus library · Hinjawadi, Pune</div><h2>A little curiosity goes a long way.</h2><p>Find your next great read, explore new ideas, and keep the I2IT community learning together.</p></div>
 <div class="brand-foot">International Institute of Information Technology · Est. 2003</div></section><main class="auth-form-wrap">
 <div class="form-eyebrow">I2IT campus library</div><h1>${title}</h1><p class="description">${description}</p>`;
