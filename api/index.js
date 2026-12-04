@@ -272,7 +272,7 @@ function renderAuth(createAccount, message) {
 
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · I2IT Library Management System</title>
-<style>
+<style> 
 :root{--ink:#1f2d42;--muted:#6d7b8f;--green:#3b82c4;--green-dark:#245b91;--paper:#f7fbff;--lime:#bddafa;--line:#d8e4f1}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px}
 .auth-layout{width:min(920px,100%);min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:#fbfdff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #245b9118}
