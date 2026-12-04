@@ -273,8 +273,8 @@ function renderAuth(createAccount, message) {
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · I2IT Library Management System</title>
 <style> 
-:root{--ink:#1f2d42;--muted:#6d7b8f;--green:#3b82c4;--green-dark:#245b91;--paper:#f7fbff;--lime:#bddafa;--line:#d8e4f1}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px}
+:root{--ink:#263126;--muted:#687266;--green:#5d9636;--green-dark:#3f7028;--paper:#e4e7df;--lime:#b8d96b;--line:#cdd2c6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background-color:var(--paper);background-image:linear-gradient(90deg,#d5dacd 2px,transparent 2px),linear-gradient(#d5dacd 2px,transparent 2px);background-size:32px 32px;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;padding:24px}
 .auth-layout{width:min(920px,100%);min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:#fbfdff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 55px #245b9118}
 .auth-brand{background:#245b91;color:#f2f7fc;padding:42px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .auth-brand:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff20;border-radius:50%;right:-130px;bottom:-115px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff06}
@@ -363,8 +363,8 @@ function render(query, accountName) {
   let html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I2IT Library Management System</title>
 <style>
-:root{--ink:#1f2d42;--muted:#6d7b8f;--paper:#f7fbff;--white:#fbfdff;--green:#3b82c4;--green-dark:#245b91;--line:#d8e4f1;--lime:#bddafa;--red:#b95143}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
+:root{--ink:#263126;--muted:#687266;--paper:#e4e7df;--white:#f7f8f3;--green:#5d9636;--green-dark:#3f7028;--line:#cdd2c6;--lime:#b8d96b;--red:#b95143}
+*{box-sizing:border-box}body{margin:0;background-color:var(--paper);background-image:linear-gradient(90deg,#d5dacd 2px,transparent 2px),linear-gradient(#d5dacd 2px,transparent 2px);background-size:32px 32px;color:var(--ink);font:14px/1.5 "Segoe UI",Arial,sans-serif}
 button,input,select{font:inherit}button,.button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:246px 1fr}
 aside{background:#245b91;color:#eff7fc;padding:27px 19px;display:flex;flex-direction:column;gap:32px}
 .brand{display:flex;align-items:center;gap:11px;padding:2px 6px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:#17496f;display:grid;place-items:center;font-size:21px;font-weight:800}
