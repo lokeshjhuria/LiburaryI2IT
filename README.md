@@ -1,6 +1,6 @@
 # I2IT Library
 
-A lightweight Java website for managing the I2IT campus library. It runs on the JDK with no framework or external dependencies; catalog and checkout data are stored locally in CSV files.
+A lightweight library management app with a standalone Java server and a Node.js serverless app for deployment. Both provide a responsive green-themed interface and use CSV files for catalog, checkout, and account data.
 
 ## Run Locally
 
@@ -19,20 +19,13 @@ With Node.js 18 or newer, run `npm start` to start the API at [http://localhost:
 
 ## Deploy with Vercel
 
-This repository is configured for **Vercel Container Deployment** using the included `Dockerfile` and `vercel.json`.
+The Vercel configuration routes the app through the Node.js function in `api/index.js`; no Dockerfile or build step is required.
 
-1. Push your code to your GitHub repository:
-   ```bash
-   git add .
-   git commit -m "Configure project for Vercel deployment"
-   git push origin main
-   ```
-2. Go to your [Vercel Dashboard](https://vercel.com).
-3. Click **Add New...** -> **Project** and import your `LiburaryI2IT` repository.
-4. Vercel automatically detects the `Dockerfile` and container preset (`framework: "container"`).
-5. Click **Deploy**.
+1. Import this repository in the [Vercel Dashboard](https://vercel.com).
+2. Keep the default project settings and deploy. The app uses the `api/index.js` serverless function and includes a `package.json` Node.js runtime requirement.
+3. Open the deployed URL. New users can create an account from the sign-in page.
 
-> **Note on Data Storage:** The Node API saves local changes to the CSV files in `data/`. On Vercel, it initializes a writable copy in `/tmp/i2it-library-data`; that temporary storage is not shared or durable across deployments and instances. Use an external database or persistent volume for production data.
+> **Data storage:** CSV changes are written to local files. On Vercel, the app copies its starter data to `/tmp/i2it-library-data`, which is temporary, instance-local storage. Changes can be lost when an instance restarts and are not reliably shared between instances. This deployment is suitable for a demo, not durable production use. Before using it for real library records, replace CSV persistence with a shared database or another durable, shared storage service.
 
 ## Features
 
